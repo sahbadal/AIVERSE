@@ -1,8 +1,11 @@
 import React from 'react'
+import Hero from './pages/Hero.jsx'
 
 const App = () => {
   return (
-    <div className='text-2xl font-bold text-red-500'>App</div>
+    <div>
+      <Hero />
+    </div>
   )
 }
 

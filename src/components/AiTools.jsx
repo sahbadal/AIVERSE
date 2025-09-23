@@ -1,0 +1,41 @@
+import { AiToolsData } from "../assets/assets.js";
+
+const AiTools = () => {
+    return (
+        <section className="max-w-7xl mx-auto py-16 px-6 lg:px-20">
+            <div className="text-center max-w-3xl mx-auto mb-12">
+                <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+                    Powerful AI Tools
+                </h2>
+                <p className="mt-3 text-gray-600">
+                    Everything you need to create, enhance, and optimize your content with
+                    cutting-edge AI technology.
+                </p>
+            </div>
+
+            {/* Tools grid */}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {AiToolsData.map(({ title, description, Icon, bg, path }, index) => (
+                    <a
+                        key={index}
+                        href={path}
+                        className="p-6 rounded-xl shadow-md border border-gray-100 bg-white hover:shadow-lg transition"
+                    >
+                        {/* Icon */}
+                        <div
+                            className="w-12 h-12 rounded-lg flex items-center justify-center text-white mb-4"
+                            style={{ background: `linear-gradient(135deg, ${bg.from}, ${bg.to})` }}
+                        >
+                            <Icon size={24} />
+                        </div>
+
+                        <h3 className="text-lg font-semibold text-gray-800">{title}</h3>
+                        <p className="mt-2 text-sm text-gray-600">{description}</p>
+                    </a>
+                ))}
+            </div>
+        </section>
+    );
+};
+
+export default AiTools;

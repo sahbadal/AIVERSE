@@ -10,7 +10,7 @@ export default function Navbar() {
     const { openSignIn } = useClerk()
 
     return (
-        <header className="fixed top-0 left-0 w-full z-50">
+        <header className="fixed top-0 left-0 w-full z-50 ">
             <Container>
                 <nav className="flex items-center justify-between py-6">
                     <h1 onClick={() => navigate('/')} className="text-3xl font-semibold text-primary flex items-center gap-2 cursor-pointer">

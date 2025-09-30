@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import Container from "./Container.jsx";
 
 const AiTools = () => {
-
     const { user } = useClerk();
     const navigate = useNavigate();
 
@@ -16,8 +15,8 @@ const AiTools = () => {
                         Powerful AI Tools
                     </h2>
                     <p className="mt-3 text-gray-600">
-                        Everything you need to create, enhance, and optimize your content with
-                        cutting-edge AI technology.
+                        Everything you need to create, enhance, and optimize your content
+                        with cutting-edge AI technology.
                     </p>
                 </div>
 
@@ -27,12 +26,16 @@ const AiTools = () => {
                         <div
                             key={index}
                             onClick={() => user && navigate(path)}
-                            className="p-6 rounded-xl shadow-md border border-gray-100 bg-white hover:shadow-lg transition"
+                            className={`p-6 rounded-lg border border-slate-200 bg-white transition duration-500
+                hover:-translate-y-1 hover:shadow-xl hover:border-transparent 
+                ${!user ? "cursor-not-allowed" : "cursor-pointer"}`}
                         >
                             {/* Icon */}
                             <div
                                 className="w-12 h-12 rounded-lg flex items-center justify-center text-white mb-4"
-                                style={{ background: `linear-gradient(135deg, ${bg.from}, ${bg.to})` }}
+                                style={{
+                                    background: `linear-gradient(135deg, ${bg.from}, ${bg.to})`,
+                                }}
                             >
                                 <Icon size={24} />
                             </div>

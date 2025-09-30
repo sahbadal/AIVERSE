@@ -1,6 +1,9 @@
 import { Play, Rocket } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import Container from "./Container.jsx";
+import { assets } from '../assets/assets.js'
+import TrustedBrand from "./TrustedBrand.jsx";
+
 
 const Hero = () => {
     const navigate = useNavigate();
@@ -17,14 +20,14 @@ const Hero = () => {
                 </div>
 
                 {/* Heading */}
-                <h1 className="mt-6 text-3xl md:text-5xl font-extrabold leading-tight text-gray-900">
+                <h1 className="mt-6 text-3xl md:text-6xl font-extrabold leading-tight text-gray-900">
                     Design smarter, write faster <br />
                     with <span className="text-[#22c55e]">AI-powered tools</span>
                 </h1>
 
                 {/* Subtext */}
                 <p className="mt-4 max-w-2xl mx-auto text-gray-600 text-base md:text-lg">
-                    Supercharge your creativity with Quick.ai. Generate blogs, images, and
+                    Supercharge your creativity with AiVerse. Generate blogs, images, and
                     ideas instantly — so you can focus on what matters most.
                 </p>
 
@@ -40,19 +43,11 @@ const Hero = () => {
                 </div>
 
                 {/* Trusted users */}
-                <div className="mt-8 flex items-center justify-center gap-2 text-gray-500 text-sm">
-                    <img
-                        className="w-8 h-8 rounded-full"
-                        src="https://randomuser.me/api/portraits/men/32.jpg"
-                        alt="user1"
-                    />
-                    <img
-                        className="w-8 h-8 rounded-full"
-                        src="https://randomuser.me/api/portraits/women/45.jpg"
-                        alt="user2"
-                    />
-                    <span>Trusted by 10,000+ creators</span>
+                <div className="mt-8 flex items-center justify-center gap-2 text-gray-500 text-md">
+                    <img src={assets.user_group} alt="user group" className="w-24" />
+                    <span>Trusted by 10K+ creators</span>
                 </div>
+                <TrustedBrand />
             </Container>
 
         </section >

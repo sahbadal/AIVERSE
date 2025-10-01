@@ -34,7 +34,7 @@ const Hero = () => {
                 {/* CTA Buttons */}
                 <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
                     <button onClick={() => navigate("/ai")} className="bg-[#22c55e] hover:bg-green-600 text-white px-6 py-3 rounded-xl shadow-lg font-medium cursor-pointer">
-                        Start Free
+                        start creating now
                     </button>
                     <button className="flex items-center gap-2 border border-gray-300 hover:bg-gray-50 px-6 py-3 rounded-xl font-medium cursor-pointer">
                         <Play className="w-4 h-4" />

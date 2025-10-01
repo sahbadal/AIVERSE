@@ -4,6 +4,7 @@ import Hero from '../components/Hero'
 import AiTools from '../components/AiTools'
 import Testimonials from '../components/Testimonials.jsx'
 import Plan from '../components/Plan.jsx'
+import Footer from '../components/Footer.jsx'
 
 export const Home = () => {
     return (
@@ -13,6 +14,7 @@ export const Home = () => {
             <AiTools />
             <Testimonials />
             <Plan />
+            <Footer />
         </div>
     )
 }

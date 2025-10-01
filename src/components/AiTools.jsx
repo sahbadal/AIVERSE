@@ -14,7 +14,7 @@ const AiTools = () => {
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
                         Powerful AI Tools
                     </h2>
-                    <p className="mt-3 text-gray-600">
+                    <p className="mt-3 text-slate-500">
                         Everything you need to create, enhance, and optimize your content
                         with cutting-edge AI technology.
                     </p>

@@ -5,12 +5,12 @@ export default function Testimonials() {
     return (
         <section className="py-16">
             <Container>
-                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 bg-clip-text mt-4">
+                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 bg-clip-text mt-4 text-center">
                     Don't just take our words
                 </h1>
-                <p className="text-slate-500 mt-4 max-w-2xl">
+                <p className="text-slate-500 mt-4 text-center">
                     Hear what our users say about us. We're always looking for ways to
-                    improve. If you have a positive experience with us, leave a review.
+                    improve. <br />If you have a positive experience with us, leave a review.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">

@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 export const RemoveBackground = () => {
 
-    const [publish, setPublish] = useState(false);
+    const [input, setInput] = useState('');
 
     const onSubmitHandler = async (e) => {
         e.preventDefault();

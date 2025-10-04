@@ -1,4 +1,4 @@
-import { Hash, Image, Sparkles } from 'lucide-react'
+import { Image, Sparkles } from 'lucide-react'
 import { useState } from 'react';
 
 export const GenerateImages = () => {

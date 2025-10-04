@@ -31,13 +31,13 @@ export const WriteArticle = () => {
 
                 <div className='mt-3 flex gap-3 flex-wrap sm:max-w-9/11'>
                     {articleLength.map((item, index) => (
-                        <span onClick={() => setSelectedLength(item)} key={index} className={`text-xs px-4 py-1 border rounded-full cursor-pointer ${selectedLength.text === item.text ? 'bg-green-50 text-green-700' : 'text-gray-500 border-gray-300'}`}>
+                        <span onClick={() => setSelectedLength(item)} key={index} className={`text-xs px-4 py-1 border rounded-full cursor-pointer ${selectedLength.text === item.text ? 'bg-blue-50 text-blue-700' : 'text-gray-500 border-gray-300'}`}>
                             {item.text}
                         </span>
                     ))}
                 </div>
                 <br />
-                <button className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#22c55e] to-[#16a34a] text-white px-4 py-2 mt-6 text-sm rounded-lg cursor-pointer'>
+                <button className='w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#226BFF] to-[#65ADFF] text-white px-4 py-2 mt-6 text-sm rounded-lg cursor-pointer'>
                     <Edit className='w-5' />
                     Generate article
                 </button>

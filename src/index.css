@@ -8,3 +8,12 @@
 @theme {
     --color-primary: #22c55e;
 }
+
+.reset-tw,
+.reset-tw * {
+    all: revert !important;
+}
+
+.cl-drawerRoot {
+    z-index: 10;
+}

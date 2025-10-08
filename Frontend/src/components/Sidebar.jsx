@@ -48,7 +48,7 @@ const Sidebar = ({ sidebar, setSidebar }) => {
                         <p className='text-xs text-gray-500'>
                             <Protect plan='premium' fallback="Free">
                                 Premium
-                            </Protect>
+                            </Protect>{" "}
                             Plan
                         </p>
                     </div>

@@ -98,7 +98,7 @@ export const generateBlogTitle = async (req, res) => {
       });
     }
 
-    res.status(200).json({ success: true, message: content });
+    res.status(200).json({ success: true, content });
   } catch (error) {
     console.error("Error generating blog title:", error);
     res.status(500).json({ error: "Internal server error" });

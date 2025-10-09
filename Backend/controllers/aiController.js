@@ -3,6 +3,10 @@ import sql from "../config/db.js";
 import { clerkClient } from "@clerk/express";
 import axios from "axios";
 import { v2 as cloudinary } from "cloudinary";
+import fs from "node:fs";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const pdf = require("pdf-parse");
 
 const AI = new OpenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -140,6 +144,120 @@ export const generateImage = async (req, res) => {
     res.status(200).json({ content: secure_url });
   } catch (error) {
     console.error("Error generating image:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+};
+
+// remove background
+
+export const removeBackgroundImage = async (req, res) => {
+  try {
+    const { userId } = req.auth();
+    const { image } = req.file;
+    const plan = req.plan;
+
+    if (plan !== "premium") {
+      return res.status(403).json({
+        error:
+          "Background removal feature is available for premium users only.",
+      });
+    }
+
+    const { secure_url } = await cloudinary.uploader.upload(image.path, {
+      transformation: [
+        {
+          effect: "background_removal",
+          background_removal: "remove_the_background",
+        },
+      ],
+    });
+
+    await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Remove background from image', ${secure_url}, 'image') `;
+
+    res.status(200).json({ content: secure_url });
+  } catch (error) {
+    console.error("Error removing backgroud of the image:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+};
+
+// remove image object
+
+export const removeImageObject = async (req, res) => {
+  try {
+    const { userId } = req.auth();
+    const { image } = req.file;
+    const { object } = req.body;
+    const plan = req.plan;
+
+    if (plan !== "premium") {
+      return res.status(403).json({
+        error: "Object removal of image is available for premium users only.",
+      });
+    }
+
+    const { public_id } = await cloudinary.uploader.upload(image.path);
+
+    const imageUrl = cloudinary.url(public_id, {
+      transformation: [{ effect: `gen_remove:${object}` }],
+      resource_type: "image",
+    });
+
+    await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${`Remove ${object} from image`} , ${imageUrl}, 'image') `;
+
+    res.status(200).json({ content: imageUrl });
+  } catch (error) {
+    console.error("Error removing Object of the image:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+};
+
+// resume review
+
+export const resumeReview = async (req, res) => {
+  try {
+    const { userId } = req.auth();
+    const resume = req.file;
+    const plan = req.plan;
+
+    if (plan !== "premium") {
+      return res.status(403).json({
+        error: "Resume review is available for premium users only.",
+      });
+    }
+
+    if (resume.size > 5 * 1024 * 1024) {
+      return res
+        .status(403)
+        .json({ error: "Resume file size exceeds allowed size (5MB)." });
+    }
+
+    const dataBuffer = fs.readFileSync(resume.path);
+    const pdfData = await pdf(dataBuffer);
+
+    const prompt = `Review the following resume and provide constructive
+    feedback on its strengths, weaknesses, and areas for improvement. Resume
+    Content:\n\n${pdfData.text}`;
+
+    const response = await AI.chat.completions.create({
+      model: "gemini-2.0-flash",
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+      temperature: 0.7,
+      max_tokens: 1000,
+    });
+
+    const content = response.choices[0].message.content;
+
+    await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Review the uploaded resume' , ${content}, 'resume-review') `;
+
+    res.status(200).json({ content });
+  } catch (error) {
+    console.error("Error reviewing resume:", error);
     res.status(500).json({ error: "Internal server error" });
   }
 };

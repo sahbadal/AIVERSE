@@ -1,4 +1,4 @@
-import { Eraser, Image, Scissors, Sparkles } from 'lucide-react'
+import { Scissors, Sparkles } from 'lucide-react'
 import { useState } from 'react';
 
 export const RemoveObject = () => {

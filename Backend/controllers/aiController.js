@@ -22,7 +22,8 @@ export const generateArticle = async (req, res) => {
 
     if (plan !== "premium" && free_usage >= 10) {
       return res.status(403).json({
-        error: "Free usage limit reached. Please upgrade to premium.",
+        success: false,
+        message: "Free usage limit reached. Please upgrade to premium.",
       });
     }
 
@@ -50,7 +51,7 @@ export const generateArticle = async (req, res) => {
       });
     }
 
-    res.status(200).json({ content });
+    res.status(200).json({ success: true, content });
   } catch (error) {
     console.error("Error generating article:", error);
     res.status(500).json({ error: "Internal server error" });
@@ -68,7 +69,8 @@ export const generateBlogTitle = async (req, res) => {
 
     if (plan !== "premium" && free_usage >= 10) {
       return res.status(403).json({
-        error: "Free usage limit reached. Please upgrade to premium.",
+        success: false,
+        message: "Free usage limit reached. Please upgrade to premium.",
       });
     }
 
@@ -96,7 +98,7 @@ export const generateBlogTitle = async (req, res) => {
       });
     }
 
-    res.status(200).json({ content });
+    res.status(200).json({ success: true, message: content });
   } catch (error) {
     console.error("Error generating blog title:", error);
     res.status(500).json({ error: "Internal server error" });
@@ -113,7 +115,8 @@ export const generateImage = async (req, res) => {
 
     if (plan !== "premium") {
       return res.status(403).json({
-        error: "Image generation is available for premium users only.",
+        success: false,
+        message: "Image generation is available for premium users only.",
       });
     }
 
@@ -141,7 +144,7 @@ export const generateImage = async (req, res) => {
       publish ?? false
     }) `;
 
-    res.status(200).json({ content: secure_url });
+    res.status(200).json({ success: true, content: secure_url });
   } catch (error) {
     console.error("Error generating image:", error);
     res.status(500).json({ error: "Internal server error" });
@@ -158,7 +161,8 @@ export const removeBackgroundImage = async (req, res) => {
 
     if (plan !== "premium") {
       return res.status(403).json({
-        error:
+        success: false,
+        message:
           "Background removal feature is available for premium users only.",
       });
     }
@@ -174,7 +178,7 @@ export const removeBackgroundImage = async (req, res) => {
 
     await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Remove background from image', ${secure_url}, 'image') `;
 
-    res.status(200).json({ content: secure_url });
+    res.status(200).json({ success: true, content: secure_url });
   } catch (error) {
     console.error("Error removing backgroud of the image:", error);
     res.status(500).json({ error: "Internal server error" });
@@ -192,7 +196,8 @@ export const removeImageObject = async (req, res) => {
 
     if (plan !== "premium") {
       return res.status(403).json({
-        error: "Object removal of image is available for premium users only.",
+        success: false,
+        message: "Object removal of image is available for premium users only.",
       });
     }
 
@@ -205,7 +210,7 @@ export const removeImageObject = async (req, res) => {
 
     await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, ${`Remove ${object} from image`} , ${imageUrl}, 'image') `;
 
-    res.status(200).json({ content: imageUrl });
+    res.status(200).json({ success: true, content: imageUrl });
   } catch (error) {
     console.error("Error removing Object of the image:", error);
     res.status(500).json({ error: "Internal server error" });
@@ -222,14 +227,16 @@ export const resumeReview = async (req, res) => {
 
     if (plan !== "premium") {
       return res.status(403).json({
-        error: "Resume review is available for premium users only.",
+        success: false,
+        message: "Resume review is available for premium users only.",
       });
     }
 
     if (resume.size > 5 * 1024 * 1024) {
-      return res
-        .status(403)
-        .json({ error: "Resume file size exceeds allowed size (5MB)." });
+      return res.status(403).json({
+        success: false,
+        message: "Resume file size exceeds allowed size (5MB).",
+      });
     }
 
     const dataBuffer = fs.readFileSync(resume.path);
@@ -255,7 +262,7 @@ export const resumeReview = async (req, res) => {
 
     await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Review the uploaded resume' , ${content}, 'resume-review') `;
 
-    res.status(200).json({ content });
+    res.status(200).json({ success: true, content });
   } catch (error) {
     console.error("Error reviewing resume:", error);
     res.status(500).json({ error: "Internal server error" });

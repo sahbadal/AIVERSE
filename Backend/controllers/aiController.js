@@ -4,9 +4,7 @@ import { clerkClient } from "@clerk/express";
 import axios from "axios";
 import { v2 as cloudinary } from "cloudinary";
 import fs from "node:fs";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const pdf = require("pdf-parse");
+import { PDFParser } from "pdf2json";
 
 const AI = new OpenAI({
   apiKey: process.env.GEMINI_API_KEY,
@@ -239,30 +237,52 @@ export const resumeReview = async (req, res) => {
       });
     }
 
-    const dataBuffer = fs.readFileSync(resume.path);
-    const pdfData = await pdf(dataBuffer);
+    // PDF read
+    const pdfBuffer = fs.readFileSync(resume.path);
 
-    const prompt = `Review the following resume and provide constructive
-    feedback on its strengths, weaknesses, and areas for improvement. Resume
-    Content:\n\n${pdfData.text}`;
+    const pdfParser = new PDFParser();
 
-    const response = await AI.chat.completions.create({
-      model: "gemini-2.0-flash",
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-      temperature: 0.7,
-      max_tokens: 1000,
+    pdfParser.parseBuffer(pdfBuffer);
+
+    pdfParser.on("pdfParser_dataError", (err) => {
+      console.error(err.parserError);
+      return res.status(500).json({ error: "Failed to parse PDF" });
     });
 
-    const content = response.choices[0].message.content;
+    pdfParser.on("pdfParser_dataReady", async (pdfData) => {
+      // Extract all text
+      const pages = pdfData.formImage?.Pages || [];
+      let fullText = "";
 
-    await sql` INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Review the uploaded resume' , ${content}, 'resume-review') `;
+      pages.forEach((page) => {
+        page.Texts.forEach((textObj) => {
+          textObj.R.forEach((t) => {
+            fullText += decodeURIComponent(t.T) + " ";
+          });
+        });
+        fullText += "\n\n";
+      });
 
-    res.status(200).json({ success: true, content });
+      const prompt = `Review the following resume and provide constructive feedback on its strengths, weaknesses, and areas for improvement. Resume Content:\n\n${fullText}`;
+
+      const response = await AI.chat.completions.create({
+        model: "gemini-2.0-flash",
+        messages: [
+          {
+            role: "user",
+            content: prompt,
+          },
+        ],
+        temperature: 0.7,
+        max_tokens: 1000,
+      });
+
+      const content = response.choices[0].message.content;
+
+      await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Review the uploaded resume', ${content}, 'resume-review')`;
+
+      res.status(200).json({ success: true, content });
+    });
   } catch (error) {
     console.error("Error reviewing resume:", error);
     res.status(500).json({ error: "Internal server error" });

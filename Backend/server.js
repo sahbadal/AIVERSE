@@ -12,7 +12,7 @@ await connectCloudinary();
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "https://aiverse-one-inky.vercel.app",
     credentials: true,
   })
 );

@@ -3,14 +3,15 @@ import sql from "../config/db.js";
 import { clerkClient } from "@clerk/express";
 import axios from "axios";
 import { v2 as cloudinary } from "cloudinary";
-import fs from "node:fs";
-import { PDFParser } from "pdf2json";
+import fs from "fs";
+import pdf from "pdf-parse-new";
 
 const AI = new OpenAI({
   apiKey: process.env.GEMINI_API_KEY,
   baseURL: "https://generativelanguage.googleapis.com/v1beta/openai/",
 });
 
+//generate article
 export const generateArticle = async (req, res) => {
   try {
     const { userId } = req.auth();
@@ -57,7 +58,6 @@ export const generateArticle = async (req, res) => {
 };
 
 // generate blog title
-
 export const generateBlogTitle = async (req, res) => {
   try {
     const { userId } = req.auth();
@@ -104,7 +104,6 @@ export const generateBlogTitle = async (req, res) => {
 };
 
 // generate image
-
 export const generateImage = async (req, res) => {
   try {
     const { userId } = req.auth();
@@ -150,7 +149,6 @@ export const generateImage = async (req, res) => {
 };
 
 // remove background
-
 export const removeBackgroundImage = async (req, res) => {
   try {
     const { userId } = req.auth();
@@ -184,7 +182,6 @@ export const removeBackgroundImage = async (req, res) => {
 };
 
 // remove image object
-
 export const removeImageObject = async (req, res) => {
   try {
     const { userId } = req.auth();
@@ -216,7 +213,6 @@ export const removeImageObject = async (req, res) => {
 };
 
 // resume review
-
 export const resumeReview = async (req, res) => {
   try {
     const { userId } = req.auth();
@@ -237,52 +233,29 @@ export const resumeReview = async (req, res) => {
       });
     }
 
-    // PDF read
-    const pdfBuffer = fs.readFileSync(resume.path);
+    const dataBuffer = fs.readFileSync(resume.path);
+    const pdfData = await pdf(dataBuffer);
 
-    const pdfParser = new PDFParser();
+    const prompt = `Review the following resume and provide constructive feedback on its strengths, weaknesses, and areas for improvement. 
+      Resume Content:\n\n${pdfData.text}`;
 
-    pdfParser.parseBuffer(pdfBuffer);
-
-    pdfParser.on("pdfParser_dataError", (err) => {
-      console.error(err.parserError);
-      return res.status(500).json({ error: "Failed to parse PDF" });
+    const response = await AI.chat.completions.create({
+      model: "gemini-2.0-flash",
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+      temperature: 0.7,
+      max_tokens: 1000,
     });
 
-    pdfParser.on("pdfParser_dataReady", async (pdfData) => {
-      // Extract all text
-      const pages = pdfData.formImage?.Pages || [];
-      let fullText = "";
+    const content = response.choices[0].message.content;
 
-      pages.forEach((page) => {
-        page.Texts.forEach((textObj) => {
-          textObj.R.forEach((t) => {
-            fullText += decodeURIComponent(t.T) + " ";
-          });
-        });
-        fullText += "\n\n";
-      });
+    await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Review the uploaded resume', ${content}, 'resume-review')`;
 
-      const prompt = `Review the following resume and provide constructive feedback on its strengths, weaknesses, and areas for improvement. Resume Content:\n\n${fullText}`;
-
-      const response = await AI.chat.completions.create({
-        model: "gemini-2.0-flash",
-        messages: [
-          {
-            role: "user",
-            content: prompt,
-          },
-        ],
-        temperature: 0.7,
-        max_tokens: 1000,
-      });
-
-      const content = response.choices[0].message.content;
-
-      await sql`INSERT INTO creations (user_id, prompt, content, type) VALUES (${userId}, 'Review the uploaded resume', ${content}, 'resume-review')`;
-
-      res.status(200).json({ success: true, content });
-    });
+    res.status(200).json({ success: true, content });
   } catch (error) {
     console.error("Error reviewing resume:", error);
     res.status(500).json({ error: "Internal server error" });

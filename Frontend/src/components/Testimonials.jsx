@@ -3,7 +3,7 @@ import Container from "./Container.jsx";
 
 export default function Testimonials() {
     return (
-        <section className="py-16">
+        <section className="mt-10 sm:mt-16">
             <Container>
                 <h1 className="text-3xl md:text-4xl font-bold text-gray-900 bg-clip-text mt-4 text-center">
                     Don't just take our words

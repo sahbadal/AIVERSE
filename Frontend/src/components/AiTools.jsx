@@ -8,7 +8,7 @@ const AiTools = () => {
     const navigate = useNavigate();
 
     return (
-        <section className="py-16">
+        <section className="mt-10 sm:mt-16">
             <Container>
                 <div className="text-center max-w-3xl mx-auto mb-12">
                     <h2 className="text-3xl md:text-4xl font-bold text-gray-900">

@@ -1,6 +1,5 @@
 import { useUser, useAuth } from '@clerk/clerk-react';
 import { useEffect, useState } from 'react';
-import { dummyPublishedCreationData } from '../assets/assets.js'
 import { Heart } from 'lucide-react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast'

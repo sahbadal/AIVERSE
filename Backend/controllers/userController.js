@@ -8,9 +8,9 @@ export const getUserCreations = async (req, res) => {
       await sql`SELECT * FROM creations WHERE user_id = ${userId} 
         ORDER BY created_at DESC`;
 
-    res.status(200).json({ creations });
+    res.status(200).json({ success: true, creations });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -20,9 +20,9 @@ export const getPublishCreations = async (req, res) => {
     const creations = await sql`SELECT * FROM creations WHERE publish = true 
         ORDER BY created_at DESC`;
 
-    res.status(200).json({ creations });
+    res.status(200).json({ success: true, creations });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };
 
@@ -35,7 +35,9 @@ export const toggleLikeCreation = async (req, res) => {
     const [creation] = await sql`SELECT * FROM creations WHERE id = ${id}`;
 
     if (!creation) {
-      return res.status(404).json({ error: "Creation not found" });
+      return res
+        .status(404)
+        .json({ success: false, message: "Creation not found" });
     }
 
     const currentLikes = creation.likes;
@@ -51,12 +53,12 @@ export const toggleLikeCreation = async (req, res) => {
       message = "Creation Liked";
     }
 
-    const formattedArray = `{${updatedLikes.json(",")}}`;
+    const formattedArray = `{${updatedLikes.join(",")}}`;
 
     await sql`UPDATE creations SET likes = ${formattedArray}::text[] WHERE id = ${id}`;
 
-    res.status(200).json({ message });
+    res.status(200).json({ success: true, message });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    res.status(500).json({ success: false, message: error.message });
   }
 };

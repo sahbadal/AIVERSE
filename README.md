@@ -29,7 +29,7 @@ Live Demo: https://aiverse-one-inky.vercel.app
 - **Auth & Payments**: Clerk  
 - **Libraries**: Axios, pdf-parse-new, toast
 
-💻 Usage
+## 💻 Usage
 
 1. Sign up / Login via Clerk
 2. Select subscription plan

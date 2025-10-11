@@ -27,23 +27,15 @@ Live Demo: https://aiverse-one-inky.vercel.app
 - **Database**: PostgreSQL  
 - **AI APIs**: ClipDrop AI, Gemini AI  
 - **Auth & Payments**: Clerk  
-- **Libraries**: Axios, pdf-parse  
+- **Libraries**: Axios, pdf-parse-new, toast
 
----
+💻 Usage
 
-## 🚀 Installation
+1. Sign up / Login via Clerk
+2. Select subscription plan
+3. Access AI tools: article writing,blog title, image generation, bg-removal, object-removal resume review, PDF parsing
+4. Enjoy AI-powered productivity!
 
-```bash
-# Clone repo
-git clone https://github.com/sahbadal/AIVERSE.git
-cd AIVERSE
+Made with ❤️ using PERN Stack & AI APIs
 
-# Backend
-cd server
-npm install
-npm run dev
 
-# Frontend
-cd client
-npm install
-npm run dev

@@ -24,10 +24,10 @@ Live Demo: https://aiverse-one-inky.vercel.app
 
 - **Frontend**: React.js + Tailwind CSS  
 - **Backend**: Node.js + Express.js  
-- **Database**: PostgreSQL  
+- **Database**: PostgreSQL, Neon
 - **AI APIs**: ClipDrop AI, Gemini AI  
 - **Auth & Payments**: Clerk  
-- **Libraries**: Axios, pdf-parse-new, toast
+- **Libraries**: Axios, pdf-parse-new, toast, Cloudinary, multer
 
 ## 💻 Usage
 
